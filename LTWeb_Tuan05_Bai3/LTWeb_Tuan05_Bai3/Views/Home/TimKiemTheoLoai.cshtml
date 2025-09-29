@@ -1,0 +1,36 @@
+﻿@model IEnumerable<LTWeb_Tuan05_Bai3.Models.SanPham>
+
+@{
+    ViewBag.Title = "Tìm kiếm sản phẩm theo loại";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Tìm kiếm sản phẩm theo loại</h2>
+
+<!-- Form chọn loại sản phẩm -->
+@using (Html.BeginForm("TimKiemTheoLoai", "Home", FormMethod.Get))
+{
+    @Html.DropDownList("maLoai", ViewBag.LoaiSanPham as SelectList, "Chọn loại sản phẩm", new { @class = "form-control", style = "width:250px; display:inline-block;" })
+    <input type="submit" value="Tìm kiếm" class="btn btn-primary" />
+}
+
+<br />
+
+<!-- Kết quả tìm kiếm -->
+<table class="table">
+    <tr>
+        <th>Mã</th>
+        <th>Tên SP</th>
+        <th>Giá</th>
+        <th>Mô tả</th>
+    </tr>
+    @foreach (var sp in Model)
+    {
+        <tr>
+            <td>@sp.MaSanPham</td>
+            <td>@sp.TenSanPham</td>
+            <td>@string.Format("{0:N0} VNĐ", sp.Gia)</td>
+            <td>@sp.MoTa</td>
+        </tr>
+    }
+</table>

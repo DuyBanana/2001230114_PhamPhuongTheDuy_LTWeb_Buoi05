@@ -1,0 +1,40 @@
+﻿@using LTWeb_Tuan05_Bai3.Models
+@{
+    var loais = ViewBag.LoaiSanPham as IEnumerable<LoaiSanPham>;
+}
+<div style="display:flex;">
+    <!-- Menu loại sản phẩm bên trái -->
+    <div style="width:200px; border-right:1px solid #ccc; padding:10px;">
+        <h3>Loại sản phẩm</h3>
+        <ul>
+            @foreach (var loai in loais)
+            {
+                <li>
+                    @Html.ActionLink(loai.TenLoai, "HienThiDSSPtheoLoai", new { maLoai = loai.MaLoai })
+                </li>
+            }
+        </ul>
+    </div>
+
+    <!-- Danh sách sản phẩm bên phải -->
+    <div style="flex:1; padding:10px;">
+        <h3>Danh sách sản phẩm</h3>
+        <table class="table">
+            <tr>
+                <th>Mã</th>
+                <th>Tên SP</th>
+                <th>Giá</th>
+                <th>Mô tả</th>
+            </tr>
+            @foreach (var sp in Model)
+            {
+                <tr>
+                    <td>@sp.MaSanPham</td>
+                    <td>@sp.TenSanPham</td>
+                    <td>@string.Format("{0:N0} VNĐ", sp.Gia)</td>
+                    <td>@sp.MoTa</td>
+                </tr>
+            }
+        </table>
+    </div>
+</div>
